@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suhail Akhtar's Media Controls: watch at your speed</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suhail Akhtar's Media Controls">
+<meta property="og:description" content="Speed and playback controls for video and audio on the sites you use.">
+<meta property="og:url" content="https://gitsambhal.github.io/media-controls-chrome-extension/">
+<meta property="og:image" content="https://gitsambhal.github.io/media-controls-chrome-extension/shots/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A Chrome extension that adds speed and playback controls to video and audio on the sites you use.">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<style>
+  .hero { padding: 36px 0 56px; }
+  h1 { font-size: clamp(2.6rem, 9vw, 6.6rem); line-height: .95; letter-spacing: -.01em; font-variation-settings: 'wdth' var(--wdth), 'wght' 850; transition: font-variation-settings .35s; min-height: 1.9em; display: flex; align-items: flex-end; }
+  .lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; margin-bottom: 24px; max-width: 880px; }
+  .lead p { margin: 0; max-width: 46ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .pill { margin: 16px 0 0; }
+  .stage { max-width: 880px; }
+  dl { display: grid; grid-template-columns: minmax(150px, 240px) 1fr; margin: 0; border-top: 1px solid var(--line); }
+  dt, dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 800; font-stretch: 112%; padding-right: 16px; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border-radius: 12px; }
+  figcaption { padding-top: 10px; font-size: .95rem; }
+  ol { padding-left: 1.3em; max-width: 62ch; }
+  li { margin-bottom: 10px; }
+  code { background: #2233b514; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 760px) { .shots, dl { grid-template-columns: 1fr; } dt { border: 0; padding-bottom: 0; } }
+  @media (prefers-reduced-motion: reduce) { h1 { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <nav>
+      <a class="name" href="./">Suhail Akhtar's Media Controls</a>
+      <a href="test.html">Test page</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/gitSambhal/media-controls-chrome-extension">GitHub</a>
+    </nav>
+    <div class="hero">
+      <h1>Watch at your speed.</h1>
+      <div class="lead">
+        <p>A Chrome extension that adds speed and playback controls to video and audio, also where the site gives you none.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/gitSambhal/media-controls-chrome-extension/archive/refs/heads/main.zip">Download ZIP</a>
+          <a class="button quiet" href="test.html">Try it on the test page</a>
+        </div>
+      </div>
+      <div class="stage">
+        <video id="demo" src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" muted loop playsinline preload="auto"></video>
+        <div class="ui"></div>
+      </div>
+      <p class="pill glass"><span class="rate">1×</span><span id="hint">These are the extension's controls. Try them.</span></p>
+    </div>
+  </div>
+</header>
+
+<main class="in">
+  <section>
+    <h2>Controls that stay out of the way</h2>
+    <div class="shots">
+      <figure><img src="shots/controls.png" alt="Controls open on a video: a column of buttons and a timeline"><figcaption>Point at a video to see the speed badge. Click it for the controls.</figcaption></figure>
+      <figure><img src="shots/more.png" alt="The extra row with frame step, zoom, rotate, flip, loop and sleep timer"><figcaption>Press <b>⋯</b> and one row of extra tools replaces the timeline.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <dl>
+      <dt>Speed</dt><dd>0.25× to 16×. Your choice applies to all sites until you change it.</dd>
+      <dt>Keys</dt><dd><kbd>S</kbd> slower, <kbd>D</kbd> faster, <kbd>R</kbd> reset, <kbd>Z</kbd> and <kbd>X</kbd> skip 10 seconds. <kbd>G</kbd> switches 2× on and off.</dd>
+      <dt>Skip past ads</dt><dd><kbd>V</kbd> switches 16× on and off. Your usual speed also returns when that video ends or the player loads the next one.</dd>
+      <dt>Playback</dt><dd>Play, seek, volume, loop, picture-in-picture and fullscreen.</dd>
+      <dt>Picture</dt><dd>Frame step, zoom to 3×, rotate and flip.</dd>
+      <dt>Resume</dt><dd>A video of 5 minutes or more continues where you stopped.</dd>
+      <dt>Sleep timer</dt><dd>Pauses all players after 15, 30 or 60 minutes.</dd>
+      <dt>Audio</dt><dd>A small badge controls voice messages and other audio.</dd>
+      <dt>Background play</dt><dd>Videos on Instagram, and large videos on WhatsApp Web, keep playing when you leave the tab. WhatsApp can then mark new messages in the open chat as read.</dd>
+      <dt>Per site</dt><dd>Turn it off for any site from the toolbar.</dd>
+    </dl>
+  </section>
+
+  <section id="install">
+    <h2>Install in one minute</h2>
+    <ol>
+      <li><a href="https://github.com/gitSambhal/media-controls-chrome-extension/archive/refs/heads/main.zip">Download the ZIP</a> and unzip it. Keep the folder, because Chrome runs the extension from it.</li>
+      <li>Open <code>chrome://extensions</code>.</li>
+      <li>Turn on <b>Developer mode</b>.</li>
+      <li>Click <b>Load unpacked</b> and select the unzipped folder.</li>
+      <li>Reload the tabs that were already open.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Privacy and limits</h2>
+    <p>The extension sends nothing anywhere. It keeps your speed, your site switches, the sleep timer and up to 200 resume positions in your browser. Positions are stored without page addresses, and not in incognito windows.</p>
+    <p>It cannot control audio that a site makes without a media element. It is not affiliated with any site named here.</p>
+  </section>
+</main>
+
+<footer><div class="in">Suhail Akhtar's Media Controls. <a href="https://github.com/gitSambhal/media-controls-chrome-extension">Source on GitHub</a>, <a href="https://github.com/gitSambhal/media-controls-chrome-extension/blob/main/LICENSE">MIT license</a>.<br>Video: <a href="https://peach.blender.org/">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, streamed from archive.org.</div></footer>
+
+<script src="demo.js"></script>
+</body>
+</html>

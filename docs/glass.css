@@ -1,0 +1,38 @@
+/* The same glass as the extension's own controls (content.js). */
+.glass { background: rgba(28, 30, 38, .36); border: 1px solid #ffffff38; box-shadow: 0 8px 30px #0003; backdrop-filter: blur(18px) saturate(1.6); color: #fff; text-shadow: 0 1px 2px #0008; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 99px; background: rgba(28, 30, 38, .72); font-weight: 700; font-size: .9rem; line-height: 1.3; }
+.pill .rate { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #15171c; font-size: 11px; text-shadow: none; }
+
+.stage { position: relative; border-radius: 16px; overflow: hidden; container-type: size; aspect-ratio: 16 / 9; background: var(--ink); }
+.stage video { width: 100%; height: 100%; transition: scale .2s, rotate .2s; }
+.ui { position: absolute; inset: 0; pointer-events: none; font: 12px/1 system-ui, sans-serif; }
+.ui .rail, .ui .dock { position: absolute; pointer-events: auto; }
+.ui .rail { top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; padding: 3px; border-radius: 21px; }
+.ui .dock { left: 8px; right: 56px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; padding: 6px 12px; border-radius: 18px; }
+.ui button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 99px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ui button:hover, .ui button.on { background: #ffffff38; }
+.ui button:focus-visible, .ui input:focus-visible { outline: 2px solid #2d9cff; }
+.ui button.badge { background: #fff; color: #15171c; font-size: 11px; text-shadow: none; }
+.ui svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui input { flex: 1 1 100%; min-width: 0; margin: 0; height: 18px; accent-color: #fff; cursor: pointer; }
+.ui .time { margin-right: auto; font-variant-numeric: tabular-nums; }
+.ui .dock button.preset { width: auto; min-width: 32px; height: 24px; padding: 0 6px; }
+.ui .dock button.preset.on { background: #fff; color: #15171c; text-shadow: none; }
+.ui .extra { display: none; flex: 1 1 100%; justify-content: center; flex-wrap: wrap; gap: 2px; }
+.ui.more .extra { display: flex; }
+.ui.more .dock > :not(.extra) { display: none; }
+.ui.more .rail > :not(.badge):not([data-a="play"]):not([data-a="more"]) { display: none; }
+.ui:not(.open) .dock, .ui:not(.open) .rail > :not(.badge) { display: none; }
+[hidden] { display: none !important; }
+
+@container (max-height: 380px) {
+  .ui .rail { gap: 2px; }
+  .ui .rail button { width: 29px; height: 29px; }
+}
+/* Too short for one column: a row along the top, so it never runs under the timeline. */
+@container (max-height: 330px) {
+  .ui .rail { flex-direction: row; flex-wrap: wrap; direction: rtl; max-width: calc(100% - 16px); right: 8px; }
+  .ui .rail button { direction: ltr; width: 27px; height: 27px; }
+  .ui .dock { right: 8px; padding: 4px 8px; }
+  .ui .time { display: none; }
+}

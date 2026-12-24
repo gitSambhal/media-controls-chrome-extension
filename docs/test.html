@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test page: Suhail Akhtar's Media Controls</title>
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<style>
+  .intro { padding: 16px 0 36px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-stretch: 112%; }
+  #status.on { color: var(--signal); }
+  .case { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 28px; padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .case output { display: block; margin-top: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cover { position: relative; }
+  .cover > div { position: absolute; inset: 0; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  @media (max-width: 860px) { .case { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <nav>
+      <a class="name" href="./">Suhail Akhtar's Media Controls</a>
+      <a href="./#install">Install</a>
+      <a href="https://github.com/gitSambhal/media-controls-chrome-extension">GitHub</a>
+    </nav>
+    <div class="intro">
+      <h1>Test page</h1>
+      <p>Each player below is built a different way. Point at a video, open the badge and try the controls. The line under each player shows what the player really does.</p>
+      <p class="pill glass"><span class="rate">1×</span><span id="status">Extension not detected. Install it, then reload this page.</span></p>
+    </div>
+  </div>
+</header>
+
+<main class="in">
+  <div class="case">
+    <div><video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" controls muted loop playsinline></video></div>
+    <div><h3>Normal video</h3><p>Try speed, the keys, <b>⋯</b>, frame step, zoom, rotate and flip.</p></div>
+  </div>
+
+  <div class="case">
+    <div><div class="cover"><video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" autoplay muted loop playsinline></video><div></div></div></div>
+    <div><h3>Video under a layer</h3><p>A transparent layer covers this video, as on many social sites. The badge must still show.</p></div>
+  </div>
+
+  <div class="case">
+    <div><div id="shadow"></div></div>
+    <div><h3>Video in a closed shadow root</h3><p>Sites built from web components hide their video this way.</p></div>
+  </div>
+
+  <div class="case">
+    <div><iframe title="Video in a frame" srcdoc="<body style='margin:0;background:#0e1440'><video src='https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130' controls muted loop playsinline style='width:100%;height:100vh'></video>"></iframe></div>
+    <div><h3>Video in a frame</h3><p>Embedded players run in a frame. The controls appear inside it.</p></div>
+  </div>
+
+  <div class="case">
+    <div><video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" controls muted loop playsinline style="width:270px;aspect-ratio:9/16;object-fit:cover"></video></div>
+    <div><h3>Vertical video</h3><p>The shape of a short clip or a reel.</p></div>
+  </div>
+
+  <div class="case">
+    <div><video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" muted loop playsinline controls style="max-width:320px"></video></div>
+    <div><h3>Small video</h3><p>Buttons get smaller. Open <b>⋯</b> and check that nothing overlaps.</p></div>
+  </div>
+
+  <div class="case">
+    <div><video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" controls muted playsinline preload="metadata"></video></div>
+    <div><h3>Long video, resume</h3><p>Play past 0:30, pause, then reload the page. The video continues where you stopped.</p></div>
+  </div>
+
+  <div class="case">
+    <div><audio data-read src="media/beeps.mp3" controls style="width:100%"></audio></div>
+    <div><h3>Audio player</h3><p>Play it. A speed badge appears at the bottom right of the window.</p></div>
+  </div>
+
+  <div class="case">
+    <div><button class="button" id="voice">Play voice note</button></div>
+    <div><h3>Audio with no player on the page</h3><p>Chat apps play voice messages like this. The badge must still appear.</p></div>
+  </div>
+</main>
+
+<footer><div class="in">Video: <a href="https://peach.blender.org/">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, streamed from archive.org. The audio was made for this project. <a href="./">Back to Suhail Akhtar's Media Controls</a></div></footer>
+
+<script>
+  const closed = document.getElementById('shadow').attachShadow({ mode: 'closed' });
+  closed.innerHTML = '<video data-read src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4#t=130" controls muted loop playsinline style="display:block;width:100%"></video>';
+
+  const watched = [...document.querySelectorAll('[data-read]'), closed.querySelector('video')];
+  const note = new Audio('media/beeps.mp3');
+  const voice = document.getElementById('voice');
+  voice.onclick = () => (note.paused ? note.play() : note.pause());
+  note.onplay = () => (voice.textContent = 'Pause voice note');
+  note.onpause = () => (voice.textContent = 'Play voice note');
+  watched.push(note);
+
+  const readouts = [];
+  function read(media, after) {
+    const out = document.createElement('output');
+    after.after(out);
+    readouts.push([media, out]);
+  }
+  for (const media of watched) {
+    if (media === note) read(media, voice);
+    else if (media.getRootNode() === closed) read(media, document.getElementById('shadow'));
+    else read(media, media.closest('.cover') || media);
+  }
+  const frame = document.querySelector('iframe');
+  const readFrame = () => {
+    const media = frame.contentDocument?.querySelector('video');
+    if (media && !readouts.some(([m]) => m === media)) read(media, frame);
+  };
+  frame.addEventListener('load', readFrame);
+  readFrame();
+  setInterval(() => {
+    for (const [m, out] of readouts) {
+      out.textContent = `${m.playbackRate}× speed, ${m.currentTime.toFixed(2)} s, ${m.paused ? 'paused' : 'playing'}${m.loop ? ', loop' : ''}`;
+    }
+  }, 200);
+
+  // The extension marks the page while it is on for this site.
+  const status = document.getElementById('status');
+  function detect() {
+    const on = document.documentElement.hasAttribute('data-mcx-keep');
+    status.classList.toggle('on', on);
+    status.textContent = on ? 'Extension is on for this page.' : 'Extension not detected. Install it, then reload this page.';
+  }
+  new MutationObserver(detect).observe(document.documentElement, { attributes: true });
+  detect();
+</script>
+</body>
+</html>

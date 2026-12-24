@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; }
+body { width: 300px; margin: 0; padding: 12px; font: 13px system-ui, sans-serif; }
+button { font: inherit; cursor: pointer; padding: 3px 8px; }
+.site, .speed, .row { display: flex; align-items: center; gap: 6px; }
+.speed { margin: 10px 0; gap: 4px; }
+#rate { min-width: 40px; text-align: center; font-weight: 700; }
+.item { border-top: 1px solid #8884; padding: 8px 0; }
+.name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-bottom: 4px; }
+.item input[type="range"] { flex: 1; min-width: 40px; }
+.item .vol { flex: 0 0 60px; }
+#reportText { width: 100%; box-sizing: border-box; margin-top: 6px; font: 10px monospace; }
+.keys { opacity: .6; font-size: 11px; margin-bottom: 0; }

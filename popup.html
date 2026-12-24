@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Suhail Akhtar's Media Controls</title>
+<link rel="stylesheet" href="popup.css">
+<label class="site"><input type="checkbox" id="on"> <span id="host">On for this site</span></label>
+<div class="speed">
+  <button id="slower" title="Slower">−</button>
+  <output id="rate">1x</output>
+  <button id="faster" title="Faster">+</button>
+  <button data-speed="1">1×</button>
+  <button data-speed="1.5">1.5×</button>
+  <button data-speed="2">2×</button>
+  <button data-speed="16">16×</button>
+</div>
+<button id="sleep">Sleep timer: off</button>
+<div id="items"></div>
+<p id="empty">No video on screen and no audio found.</p>
+<button id="report">Copy report</button>
+<textarea id="reportText" rows="6" readonly hidden></textarea>
+<p class="keys">Keys: S slower, D faster, R reset, G 2×, V 16×, Z/X skip 10 s</p>
+<script src="popup.js"></script>
