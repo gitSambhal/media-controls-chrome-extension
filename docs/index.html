@@ -6,11 +6,11 @@
 <title>Suhail Akhtar's Media Controls: watch at your speed</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suhail Akhtar's Media Controls">
-<meta property="og:description" content="Speed and playback controls for video and audio on the sites you use.">
+<meta property="og:description" content="Speed and playback controls for video and audio, and one key to mute a tab.">
 <meta property="og:url" content="https://gitsambhal.github.io/media-controls-chrome-extension/">
 <meta property="og:image" content="https://gitsambhal.github.io/media-controls-chrome-extension/shots/banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A Chrome extension that adds speed and playback controls to video and audio on the sites you use.">
+<meta name="description" content="A Chrome extension that adds speed and playback controls to video and audio, and mutes a tab with one key.">
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,9 @@
   figure { margin: 0; }
   figure img { display: block; width: 100%; border-radius: 12px; }
   figcaption { padding-top: 10px; font-size: .95rem; }
+  .mute { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .mute > div { flex: 1 1 320px; max-width: 52ch; }
+  .mute img { display: block; width: 324px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
   ol { padding-left: 1.3em; max-width: 62ch; }
   li { margin-bottom: 10px; }
   code { background: #2233b514; padding: 2px 6px; border-radius: 4px; }
@@ -51,7 +54,7 @@
     <div class="hero">
       <h1>Watch at your speed.</h1>
       <div class="lead">
-        <p>A Chrome extension that adds speed and playback controls to video and audio, also where the site gives you none.</p>
+        <p>A Chrome extension that adds speed and playback controls to video and audio, also where the site gives you none. It also mutes a noisy tab with one key.</p>
         <div class="actions">
           <a class="button" href="https://github.com/gitSambhal/media-controls-chrome-extension/archive/refs/heads/main.zip">Download ZIP</a>
           <a class="button quiet" href="test.html">Try it on the test page</a>
@@ -73,6 +76,15 @@
       <figure><img src="shots/controls.png" alt="Controls open on a video: a column of buttons and a timeline"><figcaption>Point at a video to see the speed badge. Click it for the controls.</figcaption></figure>
       <figure><img src="shots/more.png" alt="The extra row with frame step, zoom, rotate, flip, loop and sleep timer"><figcaption>Press <b>⋯</b> and one row of extra tools replaces the timeline.</figcaption></figure>
     </div>
+  </section>
+
+  <section class="mute">
+    <div>
+      <h2>Mute one tab</h2>
+      <p>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>M</kbd> (<kbd>Option</kbd> <kbd>Shift</kbd> <kbd>M</kbd> on a Mac), or click the button in the toolbar popup. The whole tab goes quiet, also sound that has no player. Other tabs keep their sound.</p>
+      <p>Change the key at <code>chrome://extensions/shortcuts</code>.</p>
+    </div>
+    <img src="shots/popup.png" width="324" alt="The toolbar popup with the Mute this tab button above the speed buttons">
   </section>
 
   <section>
@@ -100,6 +112,7 @@
       <li>Click <b>Load unpacked</b> and select the unzipped folder.</li>
       <li>Reload the tabs that were already open.</li>
     </ol>
+    <p>To update, download the ZIP again, replace the files in the folder, and click the reload button for the extension at <code>chrome://extensions</code>.</p>
   </section>
 
   <section>

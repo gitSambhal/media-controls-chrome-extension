@@ -3,6 +3,7 @@
 <title>Suhail Akhtar's Media Controls</title>
 <link rel="stylesheet" href="popup.css">
 <label class="site"><input type="checkbox" id="on"> <span id="host">On for this site</span></label>
+<button id="muteTab" aria-pressed="false">🔊 Mute this tab</button>
 <div class="speed">
   <button id="slower" title="Slower">−</button>
   <output id="rate">1x</output>
@@ -17,5 +18,5 @@
 <p id="empty">No video on screen and no audio found.</p>
 <button id="report">Copy report</button>
 <textarea id="reportText" rows="6" readonly hidden></textarea>
-<p class="keys">Keys: S slower, D faster, R reset, G 2×, V 16×, Z/X skip 10 s</p>
+<p class="keys">Keys: S slower, D faster, R reset, G 2×, V 16×, Z/X skip 10 s, Alt+Shift+M mute tab</p>
 <script src="popup.js"></script>

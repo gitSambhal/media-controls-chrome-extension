@@ -107,6 +107,18 @@ $('sleep').onclick = () => {
   paintSleep();
 };
 
+// Mutes the whole tab, including sound that has no player on the page.
+async function paintMute() {
+  const muted = !!(await chrome.tabs.get(tabId)).mutedInfo?.muted;
+  $('muteTab').textContent = muted ? '🔇 Unmute this tab' : '🔊 Mute this tab';
+  $('muteTab').setAttribute('aria-pressed', String(muted));
+}
+$('muteTab').onclick = async () => {
+  const { mutedInfo } = await chrome.tabs.get(tabId);
+  await chrome.tabs.update(tabId, { muted: !mutedInfo?.muted });
+  paintMute();
+};
+
 let parts = [];
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (msg.type !== 'report-part' || sender.tab?.id !== tabId) return;
@@ -136,6 +148,7 @@ function poll() {
   }
   $('empty').hidden = rows.size > 0;
   paintSleep();
+  paintMute(); // the shortcut or the tab strip can change it
 }
 
 (async () => {

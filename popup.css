@@ -2,6 +2,7 @@
 body { width: 300px; margin: 0; padding: 12px; font: 13px system-ui, sans-serif; }
 button { font: inherit; cursor: pointer; padding: 3px 8px; }
 .site, .speed, .row { display: flex; align-items: center; gap: 6px; }
+#muteTab { width: 100%; margin-top: 10px; padding: 6px; }
 .speed { margin: 10px 0; gap: 4px; }
 #rate { min-width: 40px; text-align: center; font-weight: 700; }
 .item { border-top: 1px solid #8884; padding: 8px 0; }
